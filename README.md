@@ -1,4 +1,4 @@
-# The World as Seen from GEM
+# View of the World from GEM
 
 A one-page site about a vintage UCLA poster signed Fuentes / Shirley, an homage to Saul Steinberg's *View of the World from 9th Avenue* (*The New Yorker*, March 29, 1976).
 
