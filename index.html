@@ -114,19 +114,26 @@
   }
 
   .two-col { display: grid; grid-template-columns: 1fr 250px; gap: 3rem; align-items: start; }
-  /* Framed and hung on the wall like the UCLA poster above, at a smaller scale.
-     The thin black frame is drawn here; the image is the cover up to its edge. */
-  .steinberg img {
-    border: 4px solid #141312; border-radius: 1px;
+  /* The Steinberg cover in a plain matte black frame on the wall. Proportions,
+     colors and shadow follow a photo of such a frame: the bar is about 1.8%
+     of the frame's width, the face is charcoal, not pure black, the frame
+     throws a soft warm shadow mostly to the right and a little downward, and
+     its left and top bars shade the edge of the print. */
+  .ny-frame {
+    position: relative; line-height: 0; border-radius: 1px;
+    border: 5px solid; border-color: #2c2b29 #1e1d1b #191817 #2a2927;
     box-shadow:
-      -1px -1px 0 rgba(255, 255, 255, 0.7),
-      1px 1px 0 #2c2a27, 2px 2px 0 #161513, 3px 3px 0 #080706,
-      5px 6px 3px rgba(42, 37, 33, 0.50),
-      9px 13px 10px rgba(42, 37, 33, 0.30),
-      18px 28px 26px rgba(42, 37, 33, 0.22),
-      32px 52px 54px -8px rgba(42, 37, 33, 0.20);
+      -1px -1px 0 rgba(255, 255, 255, 0.60),
+      1px 2px 2px rgba(45, 36, 28, 0.45),
+      7px 4px 10px rgba(70, 55, 42, 0.36),
+      16px 8px 26px rgba(70, 55, 42, 0.20);
   }
-  .steinberg figcaption { margin-top: 2.4rem; }
+  .ny-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 4px 3px 5px rgba(70, 50, 38, 0.40), inset -1px -1px 3px rgba(70, 50, 38, 0.12);
+  }
+  .ny-frame img { width: 100%; }
+  .steinberg figcaption { margin-top: 1.6rem; }
 
   .wide-figure { margin: 2rem 0 2.25rem; }
   .wide-figure img { width: 100%; border: 1px solid var(--rule); border-radius: 2px; }
@@ -197,7 +204,7 @@
       <p>The drawing (ink, pencil, colored pencil and watercolor on paper, 28 × 19 inches, today in a private collection) became the standard picture of how New Yorkers see everything west of the Hudson. In 2005, the American Society of Magazine Editors ranked it fourth among the 40 greatest magazine covers of the previous 40 years.</p>
     </div>
     <figure class="steinberg">
-      <img src="images/steinberg-1976.jpg" alt="Saul Steinberg's New Yorker cover of March 29, 1976: Manhattan from 9th Avenue in the foreground, the Hudson River, a narrow strip for the rest of the United States, and China, Japan and Russia beyond the Pacific Ocean." width="508" height="714">
+      <div class="ny-frame"><img src="images/steinberg-1976.jpg" alt="Saul Steinberg's New Yorker cover of March 29, 1976: Manhattan from 9th Avenue in the foreground, the Hudson River, a narrow strip for the rest of the United States, and China, Japan and Russia beyond the Pacific Ocean." width="508" height="714"></div>
       <figcaption>Saul Steinberg, <em>View of the World from 9th Avenue</em>, cover of <em>The New Yorker</em>, March 29, 1976. © The Saul Steinberg Foundation / Artists Rights Society (ARS), New York. Shown at reduced size for comparison.</figcaption>
     </figure>
   </div>
