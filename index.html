@@ -40,8 +40,8 @@
   }
   header.hero .wrap { max-width: 1080px; }
   /* --pic-w is set by the script at the end of the page so that the picture
-     is as tall as the text block beside it; 400px is the fallback. */
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--pic-w, 400px); gap: 3.5rem; align-items: center; }
+     is 5% taller than the text block beside it; 406px is the fallback. */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--pic-w, 406px); gap: 3.5rem; align-items: center; }
   .eyebrow {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 1.35rem; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.45;
@@ -332,7 +332,7 @@
     if (!wide.matches) { grid.style.removeProperty('--pic-w'); return; }
     for (var i = 0; i < 5; i++) {
       /* 14px less: the first and last text lines carry about 7px of empty line spacing each */
-      var w = Math.round((text.offsetHeight - 14) * 849 / 1196);
+      var w = Math.round((text.offsetHeight - 14) * 1.05 * 849 / 1196);  /* 5% taller than the text */
       if (grid.style.getPropertyValue('--pic-w') === w + 'px') break;
       grid.style.setProperty('--pic-w', w + 'px');
     }
