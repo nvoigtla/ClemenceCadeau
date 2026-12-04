@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Bruin's-Eye View of the World</title>
+<style>
+  :root {
+    --paper: #f7f2e8;
+    --card: #fffdf8;
+    --ink: #2a2521;
+    --muted: #6c635a;
+    --rule: #ddd3c2;
+    --terracotta: #9a4a2e;
+    --blue: #2774ae;
+    --gold: #e9b800;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--terracotta); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+  .narrow { max-width: 720px; }
+
+  /* Hero */
+  header.hero { padding: 4rem 0 3.5rem; border-bottom: 1px solid var(--rule); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: center; }
+  .eyebrow {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terracotta); margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5.2vw, 3.9rem); line-height: 1.08; margin: 0 0 1.25rem;
+    font-weight: 600; font-style: italic; color: var(--terracotta); letter-spacing: -0.01em;
+  }
+  .lede { font-size: 1.25rem; color: var(--ink); margin: 0 0 1.5rem; }
+  .meta {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.9rem; color: var(--muted); margin: 0;
+    padding-top: 1rem; border-top: 3px solid var(--gold); display: inline-block;
+  }
+  .frame {
+    background: #111; padding: 0; border-radius: 2px; overflow: hidden;
+    box-shadow: 0 24px 50px -18px rgba(42, 37, 33, 0.55), 0 4px 10px rgba(42, 37, 33, 0.2);
+    transform: rotate(0.6deg);
+  }
+  .frame img { width: 100%; }
+
+  /* Sections */
+  section { padding: 3.75rem 0; border-bottom: 1px solid var(--rule); }
+  h2 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.25rem; font-weight: 600; }
+  h2 .num {
+    display: block; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue); font-weight: 600; margin-bottom: 0.5rem;
+  }
+  h3 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+  p { margin: 0 0 1.1rem; }
+  figure { margin: 0; }
+  .hero-grid > *, .two-col > *, .sig > * { min-width: 0; }
+  figcaption {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.82rem; line-height: 1.5; color: var(--muted); margin-top: 0.7rem;
+  }
+  blockquote {
+    margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.25rem;
+    border-left: 3px solid var(--gold); color: #453d36; font-style: italic;
+  }
+  blockquote cite {
+    display: block; font-style: normal; margin-top: 0.4rem;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.82rem; color: var(--muted);
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 250px; gap: 3rem; align-items: start; }
+  .steinberg img { border: 1px solid var(--rule); box-shadow: 0 10px 24px -12px rgba(42, 37, 33, 0.5); }
+
+  .wide-figure { margin: 2rem 0 2.25rem; }
+  .wide-figure img { width: 100%; border: 1px solid var(--rule); border-radius: 2px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 0.5rem; font-size: 1rem; }
+  th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+  }
+  td:first-child { color: var(--muted); width: 26%; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 1.75rem; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--blue); padding: 1.25rem 1.4rem; border-radius: 2px; }
+  .card p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .card .score {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.82rem;
+    color: var(--terracotta); margin-bottom: 0.5rem; letter-spacing: 0.02em;
+  }
+
+  .landmarks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+  .landmarks p { font-size: 1rem; line-height: 1.55; margin: 0; }
+
+  .sig { display: grid; grid-template-columns: 1fr 300px; gap: 2.5rem; align-items: center; }
+  .sig img { border: 1px solid var(--rule); }
+
+  .sources ol { padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.55; }
+  .sources li { margin-bottom: 0.55rem; overflow-wrap: anywhere; }
+
+  footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  footer .go { font-style: italic; color: var(--terracotta); font-size: 1.3rem; margin-bottom: 0.4rem; }
+
+  @media (max-width: 820px) {
+    body { font-size: 1.05rem; }
+    header.hero { padding: 2.5rem 0; }
+    .hero-grid, .two-col, .sig { grid-template-columns: 1fr; gap: 2rem; }
+    .steinberg { max-width: 260px; }
+    .cards, .landmarks { grid-template-columns: 1fr; }
+    section { padding: 2.75rem 0; }
+    td:first-child { width: 32%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Un cadeau pour Clemence</p>
+      <h1>A Bruin's-Eye View of the World</h1>
+      <p class="lede">A vintage UCLA poster, signed Fuentes / Shirley, that redraws one of the most famous magazine covers of the 20th century from the foot of the Janss Steps.</p>
+      <p class="meta">Lithographic poster &nbsp;·&nbsp; dated 1979 by the seller &nbsp;·&nbsp; framed</p>
+    </div>
+    <figure>
+      <a class="frame" href="images/poster-ucla.jpg" style="display:block"><img src="images/poster-ucla.jpg" alt="Framed vintage poster titled UCLA: the campus with Royce Hall, Powell Library and the Janss Steps in the foreground, the rest of the United States as a narrow strip, and Europe on the horizon." width="1006" height="1382"></a>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap two-col">
+    <div>
+      <h2><span class="num">1 &nbsp; The original</span>Saul Steinberg, <em>View of the World from 9th Avenue</em></h2>
+      <p>The poster is an homage to a drawing by Saul Steinberg that appeared on the cover of <em>The New Yorker</em> on March 29, 1976. Steinberg looks west from 9th Avenue in Manhattan. The city blocks between 9th Avenue and the Hudson River fill the lower half of the page. Beyond the river, the rest of the United States shrinks to a bare strip with a few rocks and place names, and China, Japan and Russia are three flat shapes on the far side of the Pacific.</p>
+      <p>The drawing (ink, pencil, colored pencil and watercolor on paper, 28 × 19 inches, today in a private collection) became the standard picture of how New Yorkers see everything west of the Hudson. In 2005, the American Society of Magazine Editors ranked it fourth among the 40 greatest magazine covers of the previous 40 years.</p>
+      <p>The cover was copied and adapted so often that Steinberg came to resent it. According to the Saul Steinberg Foundation, the cover “spawned countless imitations and pirated reproductions”, and what distressed him was not only the infringement but also “the exclusive identification of his art with that runaway image.” In 1987 he won a copyright suit against Columbia Pictures, whose poster for the film <em>Moscow on the Hudson</em> had borrowed the composition (<em>Steinberg v. Columbia Pictures Industries</em>, 663 F. Supp. 706, S.D.N.Y.). The adaptations continued nonetheless. Princeton students drew a “View of the World from Nassau Street” for the <em>Princeton Alumni Weekly</em> in 1981, and <em>The Economist</em> put “How China sees the world” on its cover in March 2009, “with apologies to Steinberg and The New Yorker”.</p>
+    </div>
+    <figure class="steinberg">
+      <img src="images/steinberg-1976.jpg" alt="Saul Steinberg's New Yorker cover of March 29, 1976: Manhattan from 9th Avenue in the foreground, the Hudson River, a narrow strip for the rest of the United States, and China, Japan and Russia beyond the Pacific Ocean." width="508" height="721">
+      <figcaption>Saul Steinberg, <em>View of the World from 9th Avenue</em>, cover of <em>The New Yorker</em>, March 29, 1976. © The Saul Steinberg Foundation / Artists Rights Society (ARS), New York. Shown at reduced size for comparison.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2><span class="num">2 &nbsp; The homage</span>The same joke, told from Westwood</h2>
+      <p>The UCLA poster keeps Steinberg's composition and turns it around. Steinberg looks west, across the Hudson and the continent to the Pacific and Asia. The poster looks east from the foot of the Janss Steps, across the campus and the continent to the Atlantic and Europe. Canada and Mexico have accordingly changed sides.</p>
+      <p>The joke is also adapted to its setting. Seen from Manhattan, the rest of America consists of a few cities and states. Seen from UCLA, it consists of other universities, each drawn as a single small building and labeled in the same hand lettering that Steinberg used. The far shore of the ocean holds three shapes as well, and they are again schools: Heidelberg, Eton and the Sorbonne.</p>
+    </div>
+
+    <figure class="wide-figure">
+      <a href="images/poster-horizon.jpg"><img src="images/poster-horizon.jpg" alt="Detail of the poster: the strip of the United States with small buildings labeled Notre Dame, Ohio State, Penn State, Nebraska, U of Kansas, Alabama and Texas A&amp;M, the Atlantic Ocean, and Heidelberg, Eton and Sorbonne on the horizon." width="950" height="340"></a>
+      <figcaption>Detail: the United States and the world beyond the campus. Mexico is the red corner on the right, and Canada is cut off at the left edge.</figcaption>
+    </figure>
+
+    <div class="narrow">
+      <table>
+        <thead>
+          <tr><th></th><th>Steinberg, 1976</th><th>The UCLA poster</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Foreground</td><td>9th and 10th Avenue, Manhattan</td><td>Janss Steps, Royce Hall, Powell Library</td></tr>
+          <tr><td>Direction of view</td><td>West</td><td>East</td></tr>
+          <tr><td>Just beyond home</td><td>The Hudson River and “Jersey”</td><td>A ridge of hills, with a tiny label that appears to read “Berkeley”</td></tr>
+          <tr><td>The rest of the country</td><td>Washington D.C., Texas, Los Angeles, Utah, Las Vegas, Nebraska, Kansas City, Chicago</td><td>Notre Dame, Ohio State, Penn State, Nebraska, U of Kansas, Alabama, Texas A&amp;M</td></tr>
+          <tr><td>The ocean</td><td>Pacific</td><td>Atlantic</td></tr>
+          <tr><td>The far shore</td><td>China, Japan, Russia</td><td>Heidelberg, Eton, Sorbonne</td></tr>
+          <tr><td>At the edges</td><td>Mexico (left), Canada (right)</td><td>Canada (left), Mexico (right)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1.25rem">Nebraska is the one name that appears in both pictures. As in the original, a row of cars is parked along the street at the bottom edge.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2><span class="num">3 &nbsp; The rest of the country</span>Why these schools?</h2>
+      <p>The poster does not explain its selection. The names suggest that, from Westwood in the late 1970s, the rest of the country was mainly a list of opponents. UCLA had just finished the most successful run in college basketball: under coach John Wooden, the Bruins won ten national championships between 1964 and 1975. Several of the schools on the horizon had recently met UCLA on a large stage.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Notre Dame</h3>
+        <p class="score">January 19, 1974 &nbsp;·&nbsp; Notre Dame 71, UCLA 70</p>
+        <p>The game in South Bend that ended UCLA's record winning streak of 88 games. The two schools played each other 42 times between 1966 and 1995, and this game is regarded as the height of the rivalry.</p>
+      </div>
+      <div class="card">
+        <h3>Ohio State</h3>
+        <p class="score">Rose Bowl, January 1, 1976 &nbsp;·&nbsp; UCLA 23, Ohio State 10</p>
+        <p>Ohio State came to Pasadena ranked first in the country and had beaten UCLA 41 – 20 earlier in the season. The Bruins won the rematch.</p>
+      </div>
+      <div class="card">
+        <h3>Kansas</h3>
+        <p class="score">NCAA tournament &nbsp;·&nbsp; 1971, 1974, 1978</p>
+        <p>UCLA beat Kansas three times in the NCAA basketball tournament during the decade: 68 – 60 in the 1971 Final Four, 78 – 61 in the 1974 third-place game, and 83 – 76 in 1978.</p>
+      </div>
+      <div class="card">
+        <h3>Alabama</h3>
+        <p class="score">Liberty Bowl, December 20, 1976 &nbsp;·&nbsp; Alabama 36, UCLA 6</p>
+        <p>Not every memory was a happy one. The seventh-ranked Bruins lost in Memphis to Bear Bryant's Alabama.</p>
+      </div>
+    </div>
+    <div class="narrow">
+      <p style="margin-top:1.75rem">Penn State, Nebraska and Texas A&amp;M complete the strip. All three were prominent football programs at the time; I have not traced a specific game that would explain their place in the picture.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2><span class="num">4 &nbsp; The foreground</span>The campus, in loving detail</h2>
+      <p>What Steinberg does for a few blocks of Manhattan, the poster does for the oldest part of the Westwood campus. The Janss Steps run up the middle of the picture to the quad, with Royce Hall on the left and Powell Library on the right, and the newer buildings of the campus are stacked behind them.</p>
+    </div>
+    <figure class="wide-figure">
+      <a href="images/poster-campus.jpg"><img src="images/poster-campus.jpg" alt="Detail of the poster: the Janss Steps leading up to Royce Hall on the left and Powell Library on the right, surrounded by trees." width="960" height="660"></a>
+      <figcaption>Detail: the Janss Steps, with Royce Hall (left) and Powell Library (right).</figcaption>
+    </figure>
+    <div class="landmarks">
+      <div>
+        <h3>Royce Hall</h3>
+        <p>Completed in 1929 and designed by the Los Angeles firm Allison &amp; Allison in the Lombard Romanesque style. Its exterior was inspired by the Basilica of Sant'Ambrogio in Milan.</p>
+      </div>
+      <div>
+        <h3>Powell Library</h3>
+        <p>Built from 1926 to 1929 and designed by George W. Kelham, also after Romanesque churches of northern Italy. It faces Royce Hall across the quad.</p>
+      </div>
+      <div>
+        <h3>Janss Steps</h3>
+        <p>87 steps, built in 1928 – 29 as the original entrance to the campus. They are named for the brothers Edwin and Harold Janss, whose company sold the land on which UCLA was built.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sig">
+    <div>
+      <h2><span class="num">5 &nbsp; The print</span>What is known, and what is not</h2>
+      <p>The poster is signed “Fuentes / Shirley” in the lower right corner. The seller described it as a lithographic poster from 1979, “a humorous, highly localized ‘Bruin's-eye view’ of the world”, which would place it three years after Steinberg's cover and in the middle of the first wave of adaptations.</p>
+      <p>Beyond that, the record is thin. A search of auction listings, library catalogs and UCLA sources turned up no other copy of the poster and no information about the two artists or the publisher. The date therefore rests on the seller's word. The UCLA University Archives and the <em>Daily Bruin</em> of 1979 would be the places to look further.</p>
+    </div>
+    <figure>
+      <img src="images/poster-signature.jpg" alt="Detail of the poster: the handwritten signature Fuentes / Shirley in the lower right corner." width="340" height="130">
+      <figcaption>The signature in the lower right corner.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sources">
+  <div class="wrap narrow">
+    <h2><span class="num">Sources</span>Further reading</h2>
+    <ol>
+      <li>The Saul Steinberg Foundation, “View of the World from 9th Avenue.” <a href="https://saulsteinbergfoundation.org/essay/view-of-the-world-from-9th-avenue/">saulsteinbergfoundation.org</a></li>
+      <li>Wikipedia, “View of the World from 9th Avenue” (description, ASME ranking, later adaptations). <a href="https://en.wikipedia.org/wiki/View_of_the_World_from_9th_Avenue">en.wikipedia.org</a></li>
+      <li>Wikipedia, “Steinberg v. Columbia Pictures Industries, Inc.” <a href="https://en.wikipedia.org/wiki/Steinberg_v._Columbia_Pictures_Industries,_Inc.">en.wikipedia.org</a></li>
+      <li>Princeton University Library, Graphic Arts Collection, “View of the World from Nassau Street.” <a href="https://graphicarts.princeton.edu/2017/12/11/view-of-the-world-from-nassau-street">graphicarts.princeton.edu</a></li>
+      <li><em>The Economist</em>, issue of March 21, 2009. <a href="https://www.economist.com/weeklyedition/2009-03-21">economist.com</a></li>
+      <li>Wikipedia, “John Wooden” and “UCLA Bruins men's basketball” (championships, the 88-game streak, Notre Dame and Kansas). <a href="https://en.wikipedia.org/wiki/John_Wooden">John Wooden</a>, <a href="https://en.wikipedia.org/wiki/UCLA_Bruins_men%27s_basketball">UCLA Bruins men's basketball</a></li>
+      <li>Wikipedia, “1976 Rose Bowl” and “1976 Liberty Bowl.” <a href="https://en.wikipedia.org/wiki/1976_Rose_Bowl">Rose Bowl</a>, <a href="https://en.wikipedia.org/wiki/1976_Liberty_Bowl">Liberty Bowl</a></li>
+      <li>Wikipedia, “Royce Hall” and “Powell Library”; UCLA Newsroom, “UCLA moments: Moving to Westwood.” <a href="https://en.wikipedia.org/wiki/Royce_Hall">Royce Hall</a>, <a href="https://en.wikipedia.org/wiki/Powell_Library">Powell Library</a>, <a href="https://newsroom.ucla.edu/stories/ucla-moments-moving-to-westwood">newsroom.ucla.edu</a></li>
+      <li>ASUCLA, “UCLA Janss Steps”; Wikipedia, “Janss Investment Company.” <a href="https://www.asucla.ucla.edu/ucla/ucla-janss-steps">asucla.ucla.edu</a>, <a href="https://en.wikipedia.org/wiki/Janss_Investment_Company">en.wikipedia.org</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="go">Go Bruins!</p>
+    <p>For Clemence</p>
+  </div>
+</footer>
+
+</body>
+</html>
