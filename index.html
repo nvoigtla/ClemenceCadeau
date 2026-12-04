@@ -50,10 +50,14 @@
     font-size: 1rem; color: var(--muted); margin: 0;
     padding-top: 1rem; border-top: 3px solid var(--gold); display: inline-block;
   }
+  /* The page background is the wall; the framed poster hangs on it. */
   .frame {
-    background: #111; padding: 0; border-radius: 2px; overflow: hidden;
-    box-shadow: 0 24px 50px -18px rgba(42, 37, 33, 0.55), 0 4px 10px rgba(42, 37, 33, 0.2);
-    transform: rotate(0.6deg);
+    display: block; line-height: 0; border-radius: 1px; overflow: hidden;
+    box-shadow:
+      0 1px 1px rgba(42, 37, 33, 0.40),
+      2px 4px 6px rgba(42, 37, 33, 0.26),
+      7px 14px 22px rgba(42, 37, 33, 0.20),
+      14px 32px 48px -8px rgba(42, 37, 33, 0.24);
   }
   .frame img { width: 100%; }
 
@@ -138,7 +142,7 @@
       <p class="meta">Original Lithographic Poster &nbsp;·&nbsp; Dated 1979 &nbsp;·&nbsp; Framed</p>
     </div>
     <figure>
-      <a class="frame" href="images/poster-ucla.jpg" style="display:block"><img src="images/poster-ucla.jpg" alt="Framed vintage poster titled UCLA: the campus with Royce Hall, Powell Library and the Janss Steps in the foreground, the rest of the United States as a narrow strip, and Europe on the horizon." width="1006" height="1382"></a>
+      <a class="frame" href="images/poster-ucla.jpg"><img src="images/poster-ucla.jpg" alt="Framed vintage poster titled UCLA: the campus with Royce Hall, Powell Library and the Janss Steps in the foreground, the rest of the United States as a narrow strip, and Europe on the horizon." width="849" height="1196"></a>
     </figure>
   </div>
 </header>
